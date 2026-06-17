@@ -1,0 +1,473 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[3]!./app/globals.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --background: #060913; /* slightly darker background to make blue highlights pop */
+  --background-card: #0f1626;
+  --background-hover: #17223b;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --primary: #38bdf8; /* Vibrant Sky/Teal Blue from profile dress */
+  --primary-rgb: 56, 189, 248;
+  --primary-hover: #0ea5e9;
+  --primary-glow: rgba(56, 189, 248, 0.15);
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(56, 189, 248, 0.3);
+  --footer-bg: #04060d;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(56, 189, 248, 0.15);
+  --nav-bg: rgba(6, 9, 19, 0.85);
+  --badge-bg: rgba(56, 189, 248, 0.08);
+  --badge-border: rgba(56, 189, 248, 0.2);
+  --glow-opacity: 1;
+  --hero-gradient: linear-gradient(to right, #ffffff, #38bdf8);
+  --font-sans: 'Outfit', sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Base Styles */
+section {
+  padding: 100px 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Glassmorphism Cards */
+.card {
+  background: var(--background-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(var(--primary-rgb), 0.06), transparent 40%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #0b0f19;
+  border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245, 197, 24, 0.25);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--background-hover);
+  border-color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+/* Section Header */
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title span {
+  color: var(--primary);
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+
+/* Tag/Badge Component */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--primary);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Background Gradients & Glow Elements */
+.glow-bg {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--glow-opacity);
+  transition: opacity 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--background-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Responsive Grid layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 32px;
+  gap: 32px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 32px;
+  gap: 32px;
+}
+
+@media (max-width: 968px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Interactive Timeline Styles */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+  border-left: 2px solid rgba(245, 197, 24, 0.2);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -41px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  border: 4px solid var(--background);
+  box-shadow: 0 0 0 2px var(--primary);
+  transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-dot {
+  background-color: var(--text-primary);
+  transform: scale(1.2);
+}
+
+/* Project Link Hover Animation */
+.project-link {
+  transition: var(--transition-smooth);
+}
+.project-link:hover {
+  color: var(--text-primary) !important;
+  transform: translateX(4px);
+}
+
+/* Experience Metadata layout adjustments */
+@media (max-width: 600px) {
+  .exp-meta {
+    align-items: flex-start !important;
+  }
+}
+
+/* Contact Link Hover */
+.contact-link {
+  color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+.contact-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Contact Card as Link */
+.contact-card-link {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: pointer;
+}
+.contact-card-link:hover {
+  border-color: var(--primary) !important;
+}
+
+/* Animated profile circles keyframes */
+@keyframes spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.animate-spin-cw {
+  animation: spin-clockwise 25s linear infinite;
+}
+
+.animate-spin-ccw {
+  animation: spin-counterclockwise 15s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+/* Skill Tags */
+.skill-tag {
+  transition: var(--transition-smooth);
+}
+.skill-tag:hover {
+  transform: translateY(-3px);
+  background-color: rgba(56, 189, 248, 0.06) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 6px 15px rgba(56, 189, 248, 0.15);
+}
+
+/* Hero profile container hover styles */
+.hero-profile-container:hover .profile-img-wrap {
+  border-color: var(--primary) !important;
+  box-shadow: 0 15px 35px rgba(56, 189, 248, 0.3);
+}
+
+@media (max-width: 968px) {
+  .hero-profile-container {
+    margin-top: 40px;
+    height: 380px;
+  }
+}
+
+/* Cursor blink */
+.cursor-blink {
+  animation: blink-anim 1s step-end infinite;
+}
+@keyframes blink-anim {
+  from, to { opacity: 0 }
+  50% { opacity: 1 }
+}
+
+/* Hover links */
+.hover-link {
+  transition: var(--transition-smooth);
+}
+.hover-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Navbar Link Hover */
+.nav-link-hover:hover {
+  color: var(--primary) !important;
+}
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-toggle {
+    display: block !important;
+  }
+}
+
+/* Hero Grid column reverse on mobile */
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 32px;
+  gap: 32px;
+}
+@media (max-width: 968px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 48px;
+  }
+}
+
+/* Hero section layout styles */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 140px;
+  padding-bottom: 80px;
+}
+
+/* Responsive padding overrides below 769px */
+@media (max-width: 769px) {
+  section {
+    padding: 60px 16px !important;
+  }
+  #hero {
+    padding-top: 100px !important;
+    padding-bottom: 40px !important;
+    min-height: auto;
+  }
+  .hero-profile-container {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Role rotator fade transition */
+.role-fade-in {
+  animation: role-fade-anim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes role-fade-anim {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
