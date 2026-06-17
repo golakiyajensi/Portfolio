@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Languages, ArrowRight } from 'lucide-react'
+import { Mail, Phone, Linkedin, Languages, ArrowRight } from 'lucide-react'
 
 export default function Contact() {
   return (
@@ -94,8 +94,8 @@ export default function Contact() {
           </div>
         </a>
 
-        {/* Location Card */}
-        <a href="https://maps.google.com/?q=Ahmedabad,+Gujarat,+India" target="_blank" rel="noopener noreferrer" className="card contact-card-link" style={{
+        {/* LinkedIn Card */}
+        <a href="https://www.linkedin.com/in/jensi-golakiya-951598416" target="_blank" rel="noopener noreferrer" className="card contact-card-link" style={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -111,7 +111,7 @@ export default function Contact() {
             display: 'flex',
             color: 'var(--primary)'
           }}>
-            <MapPin size={28} />
+            <Linkedin size={28} />
           </div>
           <div>
             <h3 style={{
@@ -122,14 +122,14 @@ export default function Contact() {
               letterSpacing: '0.08em',
               marginBottom: '8px'
             }}>
-              Location
+              LinkedIn
             </h3>
             <span className="contact-link" style={{
               fontSize: '1.05rem',
               fontWeight: 600,
               color: 'var(--text-primary)'
             }}>
-              Ahmedabad, Gujarat, India
+              jensi-golakiya-951598416
             </span>
           </div>
         </a>

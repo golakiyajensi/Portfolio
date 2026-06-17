@@ -5,14 +5,40 @@ import { ArrowRight, Mail, Phone, MapPin, Download } from 'lucide-react'
 
 export default function Hero() {
   const roles = ['Frontend Developer', 'Backend Developer', 'Full Stack Developer']
+  const [displayText, setDisplayText] = useState('')
   const [roleIndex, setRoleIndex] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length)
-    }, 2000)
-    return () => clearInterval(interval)
-  }, [roles.length])
+    let timer
+    const currentRole = roles[roleIndex]
+
+    if (!isDeleting) {
+      // Typing phase
+      if (displayText.length < currentRole.length) {
+        timer = setTimeout(() => {
+          setDisplayText(currentRole.substring(0, displayText.length + 1))
+        }, 120) // Typing speed (ms)
+      } else {
+        // Pause at full word before deleting
+        timer = setTimeout(() => {
+          setIsDeleting(true)
+        }, 2000) // Pause duration (ms)
+      }
+    } else {
+      // Deleting phase
+      if (displayText.length > 0) {
+        timer = setTimeout(() => {
+          setDisplayText(currentRole.substring(0, displayText.length - 1))
+        }, 60) // Deleting speed (ms)
+      } else {
+        setIsDeleting(false)
+        setRoleIndex((prev) => (prev + 1) % roles.length)
+      }
+    }
+
+    return () => clearTimeout(timer)
+  }, [displayText, isDeleting, roleIndex, roles])
 
   return (
     <section id="hero" className="animate-fade-in">
@@ -38,8 +64,9 @@ export default function Hero() {
               fontWeight: 600
             }}>
               <span style={{ color: 'var(--primary)', marginRight: '8px' }}>&lt;</span>
-              <span key={roleIndex} className="role-fade-in">
-                {roles[roleIndex]}
+              <span>
+                {displayText}
+                <span className="cursor-blink" style={{ color: 'var(--primary)', fontWeight: 'normal', marginLeft: '2px' }}>|</span>
               </span>
               <span style={{ color: 'var(--primary)', marginLeft: '8px' }}>&gt;</span>
             </h2>
@@ -75,8 +102,8 @@ export default function Hero() {
             <a href="#projects" className="btn btn-primary">
               View Projects <ArrowRight size={18} />
             </a>
-            <a href="#contact" className="btn btn-secondary">
-              Contact Me
+            <a href="/assets/resume.pdf" download className="btn btn-secondary" style={{ gap: '8px' }}>
+              Download Resume <Download size={18} />
             </a>
           </div>
         </div>

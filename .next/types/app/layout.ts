@@ -1,4 +1,4 @@
-// File: D:\Portfolio\app\layout.js
+// File: D:\New folder\Portfolio\app\layout.js
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
